@@ -82,7 +82,7 @@ make_forest_plot <- function(sheet, blocks, colours, geom, title, header_size) {
 fig4 <- make_forest_plot(
   sheet  = "model1_group_contrasts",
   blocks = c("BD vs Control" = "Bipolar vs controls",
-             "SZ vs Control" = "Schizophrenia vs controls"
+             "SZ vs Control" = "SSD vs controls"
              ),
   colours = c("BD vs Control" = unname(DX_COLORS["Bipolar"]),
               "SZ vs Control" = unname(DX_COLORS["Schizophrenic"])
@@ -97,10 +97,10 @@ ggsave(file.path(OUTPUT_DIR, "Figure4_model1_forest.png"), fig4$plot,
 
 # ---- Figure 5: Model 2 (diagnosis and attention) --------------------------------
 m2_blocks <- c(
-  "SZ vs BD at mean covariates"      = "Diagnosis (SZ vs BD, mean covariates)",
+  "SZ vs BD at mean covariates"      = "Diagnosis (SSD vs BD, mean covariates)",
   "attention: slope in BD"           = "Attention \u2014 slope in BD",
-  "attention: slope in SZ"           = "Attention \u2014 slope in SZ",
-  "attention: SZ - BD (interaction)" = "Attention \u2014 SZ \u2212 BD (interaction)"
+  "attention: slope in SZ"           = "Attention \u2014 slope in SSD",
+  "attention: SZ - BD (interaction)" = "Attention \u2014 SSD \u2212 BD (interaction)"
 )
 # Colour by role: slope in BD = green, slope in SZ = yellow, differences = grey.
 m2_colours <- setNames(
