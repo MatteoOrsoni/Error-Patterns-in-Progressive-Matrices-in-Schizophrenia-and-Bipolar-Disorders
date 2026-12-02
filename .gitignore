@@ -1,6 +1,5 @@
-# Study data (not distributed with the code; see data/README.md)
-data/*.xlsx
-data/*.xls
+# Study data are distributed in data/ (see data/README.md); local copies made by
+# tools/make_minimal_dataset.R are not tracked
 data_minimal/
 # Simulated example data (tools/simulate_example_data.R)
 data_example/
