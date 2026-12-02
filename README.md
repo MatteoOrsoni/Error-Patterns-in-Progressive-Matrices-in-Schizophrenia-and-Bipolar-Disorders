@@ -1,17 +1,23 @@
-# Error Patterns in Progressive Matrices in Schizophrenia and Bipolar Disorder
+# Error Patterns in Progressive Matrices in Schizophrenia-Spectrum Disorders and Bipolar Disorder: analysis code
 
-R and Stan code to reproduce the analyses
+R and Stan code to reproduce the analyses of:
 
-Repository DOI: https://doi.org/10.5281/zenodo.22917477 · Licence: Creative Commons Attribution 4.0 International
+> Orsoni, M., Mazzoni, N., Epifania, O. M., Spinoso, M., Garofalo, S., Costantini, S., Raggini, R.,
+> Bacherini, A., Pierluigi, I., Brancaccio, A., de Chiusole, D., Anselmi, P., Stefanutti, L., Giovagnoli, S.,
+> Balboni, G., Sant’Angelo, R. P., & Benassi, M. (in press). Error Patterns in Progressive Matrices in Schizophrenia-Spectrum Disorders and Bipolar Disorder.
+> *Intelligence*.
+
+Repository DOI: [10.5281/zenodo.22917477](https://doi.org/10.5281/zenodo.22917477) · Licence: Creative Commons Attribution 4.0 International
+
 
 The study compares accuracy and error types (repetition, difference, incomplete correlate and wrong
 principle errors) on the 18 items shared by two versions of the MatriKS matrix reasoning test in
-patients with schizophrenia (n = 28), patients with bipolar disorder (n = 31) and healthy controls
+patients with schizophrenia-spectrum disorders (SSD; n = 28), patients with bipolar disorder (n = 31) and healthy controls
 (n = 371). The error-type analyses are Bayesian multinomial mixed-effects models fitted with Stan.
 
-**The study data are not included in this repository** (see [`data/README.md`](data/README.md) for
-data availability and for the structure of the two input files). To check that the code runs, the
-repository includes a script that writes simulated data with the same structure (see
+**The study data are included in this repository**, in [`data/`](data/), and are archived with the
+code on Zenodo (https://doi.org/10.5281/zenodo.22917477). [`data/README.md`](data/README.md) describes the files and their columns.
+The repository also includes a script that writes simulated data with the same structure (see
 [Running on simulated data](#running-on-simulated-data)).
 
 ## Contents
@@ -21,7 +27,7 @@ run_all.R                      runs the main pipeline (scripts 01-09)
 run_sensitivity_analyses.R     sensitivity analyses of Appendices B and I (after run_all.R)
 install_dependencies.R         installs the R packages, cmdstanr and CmdStan
 R/00_setup.R                   shared settings: paths, seed, MCMC settings, sample definitions, helpers
-R/01_descriptives.R            Tables 1-2 (demographic and clinical characteristics)
+R/01_descriptives.R            Tables 1-2, K1-K2 (demographic, clinical and medication data)
 R/02_accuracy_errors.R         ANOVAs and EMMs (Figure 2), error-type percentages (Figure 3)
 R/03_matching_and_models.R     performance matching (Table 4), Bayesian Models 1-2, Table E
 R/04_posterior_contrasts.R     posterior contrasts (Appendix A, Tables A1-A2)
@@ -35,8 +41,12 @@ stan/multinomial_exchangeable.stan                    Models 1-2 and the respons
 stan/multinomial_exchangeable_prior_sensitivity.stan  same model, pooling-prior scales as data (script 08)
 stan/mixture_random_choice.stan                       random-choice mixture models (script 07)
 stan/multinomial_distance.stan                        Model 1 at the level of the chosen distractor (script 09)
-data/README.md                 input files: data availability, columns, response labels
+data/README.md                 data files: availability, columns, response labels
+data/data_adult.xlsx           healthy participants (MatriKS 12+)
+data/data_psy.xlsx             psychiatric inpatients (MatriKS88), including clinical data (Table K1)
+data/pharmacotherapy.xlsx      psychotropic medication during the index admission (Table K2)
 data/distractor_distance.csv   coding of the 126 distractors (script 09; Appendices G-H)
+data/Distractors_coding.xlsx   rater codes, consensus rationale and inter-rater agreement
 tools/simulate_example_data.R  simulated data with the structure of the study files
 tools/make_minimal_dataset.R   keeps only the columns used by the code (to prepare the data for sharing)
 ```
@@ -58,7 +68,8 @@ source("install_dependencies.R")
 
 ## Running the analyses
 
-1. Put `data_adult.xlsx` and `data_psy.xlsx` in `data/` (see `data/README.md`).
+1. The study files (`data_adult.xlsx`, `data_psy.xlsx`, `pharmacotherapy.xlsx`) are already in `data/`
+   (see `data/README.md`); no download is needed.
 2. Set the working directory to the repository root (the folder that contains `run_all.R`) and run:
 
 ```r
@@ -122,6 +133,7 @@ source("run_all.R")
 | File in `outputs/` | Paper |
 |---|---|
 | `Table1_clinical_groups.xlsx`, `Table2_patients_vs_controls.xlsx` | Tables 1–2 |
+| `TableK1_clinical_characteristics.xlsx`, `TableK2_psychotropic_medication.xlsx` | Tables K1–K2 (Appendix K; all 62 recruited patients) |
 | `accuracy_errors_anova.xlsx`, `Figure2_accuracy_EMM.jpg` | ANOVAs, EMMs and contrasts; Figure 2 |
 | `error_type_proportions.xlsx`, `Figure3_error_type_proportions.jpg` | Error-type percentages; Figure 3 |
 | `matched_sample_balance.xlsx` | Table 4 (matched sample) |
@@ -148,7 +160,11 @@ together with `data/distractor_distance.csv`.
 
 - **Sample.** Controls: participants aged ≥ 18 with no recorded diagnosis (rows with gender `B` or
   missing gender are excluded), n = 371. Patients: n = 59 after excluding three participants
-  (codes listed in `R/00_setup.R`) [reason to be documented by the authors].
+  (codes listed in `R/00_setup.R`), who had answered only one or two of the 18 shared items.
+- **Group labels.** The patient group coded `Schizophrenic` in `data_psy.xlsx` (n = 28; 19 with
+  schizoaffective disorder) is labelled SSD (schizophrenia-spectrum disorders) in the paper and in the
+  figures (`DX_LABELS` in `R/00_setup.R`). Variable names and the labels in the xlsx output tables
+  (e.g. `SZ vs Control`, `dx_schizophrenic`) refer to the same group.
 - **Items.** All analyses use the 18 items shared by the two MatriKS versions; the correspondence
   between item numbers is defined in `R/00_setup.R`. Both versions were administered as fixed forms.
   For two patients the administration was incomplete (16 and 7 of the 18 items).
