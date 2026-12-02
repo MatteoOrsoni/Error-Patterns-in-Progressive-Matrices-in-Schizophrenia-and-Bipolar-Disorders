@@ -54,8 +54,8 @@ write_xlsx(
 make_density_plot <- function(data, x_var, x_label) {
   ggplot(data, aes(x = .data[[x_var]], color = Diagnosi, fill = Diagnosi)) +
     geom_density(alpha = 0.5) +
-    scale_color_manual(values = DX_COLORS) +
-    scale_fill_manual(values  = DX_COLORS) +
+    scale_color_manual(values = DX_COLORS, labels = dx_label) +
+    scale_fill_manual(values  = DX_COLORS, labels = dx_label) +
     labs(x = x_label, y = "Density", color = "Conditions", fill = "Conditions") +
     DX_THEME
 }
@@ -64,8 +64,9 @@ make_means_plot <- function(df_means, y_label) {
   ggplot(df_means, aes(x = Diagnosi, y = estimate, color = Diagnosi, fill = Diagnosi)) +
     geom_point(size = 4, shape = 21, stroke = 1.5) +
     geom_errorbar(aes(ymin = estimate - std.error, ymax = estimate + std.error), width = 0.2) +
-    scale_color_manual(values = DX_COLORS) +
-    scale_fill_manual(values  = DX_COLORS) +
+    scale_color_manual(values = DX_COLORS, labels = dx_label) +
+    scale_fill_manual(values  = DX_COLORS, labels = dx_label) +
+    scale_x_discrete(labels = dx_label) +
     labs(x = NULL, y = y_label) +
     guides(color = "none", fill = "none") +      # a single legend (from panel a) for the figure
     DX_THEME +
@@ -138,7 +139,7 @@ figure3 <- ggplot(error_long, aes(x = error_type, y = proportion, fill = Diagnos
   geom_bar(stat = "identity", position = position_dodge(width = 0.8)) +
   geom_errorbar(aes(ymin = ci_lower, ymax = ci_upper),
                 position = position_dodge(width = 0.8), width = 0.2, color = "black") +
-  scale_fill_manual(values = DX_COLORS) +
+  scale_fill_manual(values = DX_COLORS, labels = dx_label) +
   labs(title = "Error Proportion by Condition", x = "Error Type",
        y = "Proportion (%)", fill = "Diagnostic Group") +
   theme_minimal(base_size = 14) +
