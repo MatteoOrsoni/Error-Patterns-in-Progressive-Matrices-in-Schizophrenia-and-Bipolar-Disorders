@@ -68,7 +68,7 @@ make_regression_plot <- function(data, x_var, x_label, highlight_codes) {
                aes(x = .data[[x_var]], y = total_errors),
                size = 5, shape = 1, stroke = 1.5, color = "red") +
     geom_smooth(method = "lm", formula = y ~ x, se = FALSE, linewidth = 1.2) +
-    scale_color_manual(values = DX_COLORS) +
+    scale_color_manual(values = DX_COLORS, labels = dx_label) +
     labs(x = x_label, y = "Total Errors", color = "Diagnostic Group") +
     DX_THEME
 }
