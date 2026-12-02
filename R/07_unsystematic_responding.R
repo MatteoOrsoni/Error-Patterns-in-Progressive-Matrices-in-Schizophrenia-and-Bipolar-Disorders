@@ -217,7 +217,7 @@ plot_data <- matched_item_data %>%
 fig_a <- ggplot(plot_data, aes(x = rt, color = diagnosis)) +
   stat_ecdf(linewidth = 1) +
   coord_cartesian(xlim = c(0, 120)) +
-  scale_color_manual(values = DX_COLORS) +
+  scale_color_manual(values = DX_COLORS, labels = dx_label) +
   labs(title = "A. Response times (matched sample)", x = "Response time (s)",
        y = "Cumulative proportion of responses", color = "Conditions") +
   DX_THEME
@@ -228,7 +228,7 @@ fig_b <- ggplot(filter(plot_data, is_error),
               method.args = list(family = binomial), alpha = 0.15) +
   geom_rug(sides = "b", alpha = 0.3, position = position_jitter(width = 0.3, height = 0)) +
   coord_cartesian(xlim = c(0, 60), ylim = c(0, 0.4)) +
-  scale_color_manual(values = DX_COLORS) + scale_fill_manual(values = DX_COLORS) +
+  scale_color_manual(values = DX_COLORS, labels = dx_label) + scale_fill_manual(values = DX_COLORS, labels = dx_label) +
   guides(color = "none", fill = "none") +   # legend shown once, under panel A
   labs(title = "B. D errors by response time (errors, matched sample)",
        x = "Response time (s)", y = "Proportion of D among errors",
