@@ -137,6 +137,11 @@ MATCH_AGE_WEIGHT <- 1e-9
 
 # ---- Plotting ------------------------------------------------------------------
 DX_COLORS <- c("Bipolar" = "#84994F", "Control" = "#A72703", "Schizophrenic" = "#FCB53B")
+# Labels shown in the figures. The group coded "Schizophrenic" in the data is
+# reported as schizophrenia-spectrum disorders (SSD): 19 of its 28 patients have
+# schizoaffective disorder (Appendix K, Table K1).
+DX_LABELS <- c("Bipolar" = "Bipolar", "Control" = "Control", "Schizophrenic" = "SSD")
+dx_label  <- function(x) unname(DX_LABELS[as.character(x)])
 
 DX_THEME <- theme_minimal() +
   theme(
